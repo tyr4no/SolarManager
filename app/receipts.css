@@ -1,0 +1,423 @@
+.printControls {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.printControls label {
+  flex: 1;
+  min-width: 110px;
+}
+.printControls .btn {
+  min-height: 41px;
+}
+.modal:has(.paper) > .preview {
+  flex: 1 1 auto;
+  min-height: 160px;
+}
+.preview {
+  overflow: auto;
+  background: #e9eef5;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+.paper {
+  --ink: #18293e;
+  --muted: #526479;
+  --rule: #dae2ea;
+  color: var(--ink);
+  background: white;
+  font-size: 13px;
+  width: 100%;
+  margin: auto;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 9px #19283f18;
+  padding: 34px;
+  border-top: 5px solid var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.paper small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.paper bdi[dir='ltr'] {
+  unicode-bidi: isolate;
+}
+.paper .receiptHead,
+.bill,
+.issuer,
+.amountRow,
+.paymentList > div {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.paper .receiptHead {
+  padding-bottom: 24px;
+  gap: 18px;
+}
+.issuer {
+  justify-content: start;
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.issuer h2 {
+  font-size: 20px;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+.issuer img,
+.monogram {
+  height: 46px;
+  width: 46px;
+  object-fit: contain;
+  flex: none;
+}
+.monogram {
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 750;
+  font-size: 24px;
+  color: color-mix(in srgb, var(--accent), #132942 35%);
+  background: color-mix(in srgb, var(--accent) 10%, white);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, white);
+}
+.documentTitle {
+  text-align: end;
+  max-width: 47%;
+}
+.documentTitle h3 {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 720;
+  margin-bottom: 5px;
+}
+.documentTitle strong {
+  font-size: 14px;
+}
+.documentTitle small {
+  margin-top: 4px;
+}
+.paper .draftLabel {
+  color: #935009;
+  font-weight: 650;
+}
+.bill {
+  border-block: 1px solid var(--rule);
+  padding: 16px 0;
+  margin-bottom: 22px;
+}
+.bill > div:last-child {
+  text-align: end;
+}
+.bill small,
+.settlement small,
+.paperNote small {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.bill strong {
+  font-size: 14px;
+}
+.paper table {
+  white-space: normal;
+  table-layout: fixed;
+  font-size: inherit;
+}
+.paper th,
+.paper td {
+  padding: 13px 10px;
+  text-align: end;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+.paper th {
+  font-size: 12px;
+  background: #f1f5f9;
+  color: var(--ink);
+  padding-block: 10px;
+}
+.paper tr:hover {
+  background: transparent;
+}
+.paper th:first-child,
+.paper td:first-child {
+  text-align: start;
+  width: 38%;
+}
+.paper td small {
+  margin-top: 4px;
+}
+.receiptSummary {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  break-inside: avoid;
+}
+.amountRow {
+  padding-block: 4px;
+  align-items: baseline;
+}
+.amountRow > strong {
+  text-align: end;
+}
+.grand {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 10px 0;
+  margin-block: 6px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.dueLine {
+  font-weight: 650;
+}
+.stamp {
+  display: inline-block;
+  padding: 3px 11px;
+  font-size: 12px;
+  line-height: 1.6;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  margin-bottom: 9px;
+}
+.stamp.settled {
+  color: #06754f;
+  background: #ecfdf5;
+}
+.stamp.partial,
+.stamp.unpaid {
+  color: #9a5207;
+  background: #fff8eb;
+}
+.settlement > div {
+  font-size: 12px;
+  color: var(--muted);
+}
+.paperNote,
+.receiptFoot {
+  margin-top: 25px;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+  white-space: pre-line;
+}
+.receiptFoot {
+  text-align: center;
+  font-size: 12px;
+  break-inside: avoid;
+  color: var(--muted);
+}
+.paymentList {
+  margin: 18px 0;
+}
+.paymentList h4 {
+  font-weight: 650;
+  margin-bottom: 6px;
+  break-after: avoid;
+}
+.paymentList > div {
+  padding: 5px 0;
+  break-inside: avoid;
+}
+.paper.thermal {
+  width: 80mm;
+  max-width: 100%;
+  padding: 4mm;
+  font-size: 12px;
+  --ink: black;
+  --muted: black;
+  --rule: #222;
+  border: 0;
+}
+.thermal .receiptHead,
+.thermal .issuer,
+.thermal .receiptSummary {
+  display: block;
+  text-align: center;
+}
+.thermal .receiptHead {
+  padding-bottom: 10px;
+}
+.thermal .issuer img {
+  margin: 0 auto 7px;
+  width: 70px;
+}
+.thermal .issuer h2 {
+  display: block;
+  font-size: 17px;
+}
+.thermal .documentTitle {
+  text-align: center;
+  max-width: none;
+  border-top: 1px dashed;
+  margin-top: 10px;
+  padding-top: 9px;
+}
+.thermal .documentTitle h3 {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+.thermal .bill {
+  margin: 0;
+  padding-block: 8px;
+  border-block: 1px dashed;
+}
+.thermal .bill strong,
+.thermal .documentTitle strong {
+  font-size: 12px;
+}
+.thermal small,
+.thermal .stamp,
+.thermal .receiptFoot,
+.thermal .settlement > div {
+  font-size: 11px;
+}
+.ticketItem {
+  padding-block: 7px;
+  border-bottom: 1px dashed;
+  break-inside: avoid;
+}
+.ticketItem .amountRow {
+  padding: 0;
+}
+.thermal .receiptSummary {
+  margin-top: 8px;
+  text-align: start;
+}
+.thermal .settlement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.thermal .settlement small {
+  display: none;
+}
+.thermal .stamp {
+  padding: 1px 6px;
+  margin: 0;
+  color: black;
+  background: none;
+}
+.thermal .grand {
+  font-size: 15px;
+  padding-block: 6px;
+}
+.thermal .paperNote,
+.thermal .receiptFoot {
+  border-top-style: dashed;
+  margin-top: 10px;
+  padding-top: 9px;
+}
+.thermal table,
+.thermal th,
+.thermal td,
+.thermal td small {
+  font-size: 10px;
+  padding: 5px 1px;
+}
+.thermal th:first-child,
+.thermal td:first-child {
+  width: 32%;
+}
+@media screen and (max-width: 650px) {
+  .preview {
+    padding: 6px;
+  }
+  .printControls {
+    gap: 8px;
+  }
+  .printControls .btn {
+    width: 100%;
+  }
+  .printControls label {
+    font-size: 12px;
+  }
+  .paper.sheet {
+    font-size: 11px;
+    padding: 14px;
+  }
+  .sheet .receiptHead {
+    gap: 8px;
+    padding-bottom: 14px;
+  }
+  .sheet .monogram {
+    display: none;
+  }
+  .sheet .issuer {
+    display: block;
+    font-size: 10px;
+  }
+  .sheet .issuer h2,
+  .sheet .documentTitle h3 {
+    font-size: 15px;
+  }
+  .sheet .bill strong,
+  .sheet .documentTitle strong,
+  .sheet .stamp {
+    font-size: 11px;
+  }
+  .sheet .bill {
+    margin-bottom: 12px;
+    padding-block: 10px;
+  }
+  .sheet .receiptSummary {
+    display: block;
+    margin-top: 12px;
+  }
+  .sheet .settlement {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .sheet .settlement small {
+    display: none;
+  }
+  .sheet .grand {
+    font-size: 15px;
+  }
+  .sheet th,
+  .sheet td,
+  .sheet small {
+    font-size: 10px;
+    padding: 5px 2px;
+  }
+  .sheet th:first-child,
+  .sheet td:first-child {
+    width: 31%;
+  }
+}
+@media print {
+  .paper {
+    box-shadow: none;
+    --muted: #303e4d;
+    --rule: #aab5c2;
+  }
+  .paper.sheet {
+    max-width: 182mm;
+  }
+  .paper th,
+  .monogram,
+  .stamp,
+  .paper.sheet {
+    print-color-adjust: exact;
+  }
+  .paper .draftLabel {
+    color: var(--ink);
+  }
+  .paper .bill,
+  .paper .amountRow,
+  .paper .issuer {
+    break-inside: avoid;
+  }
+}

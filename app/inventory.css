@@ -1,0 +1,176 @@
+.inventoryTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: var(--shadow);
+}
+.inventoryTabs :is(a, button) {
+  flex: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 550;
+  font-size: 13px;
+  min-height: 39px;
+  padding: 8px 11px;
+  border-radius: 7px;
+  color: #4a6079;
+  transition: background 0.15s;
+}
+.inventoryTabs :is(a, button):hover {
+  background: #f1f5fa;
+}
+.inventoryTabs :is([aria-current='page'], [aria-pressed='true']) {
+  background: color-mix(in srgb, var(--brand) 10%, white);
+  color: color-mix(in srgb, var(--brand) 68%, #101828);
+  font-weight: 650;
+}
+.inventoryTotal strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  text-align: match-parent;
+}
+.detailHistory {
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+}
+.modal .productName {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  .inventoryTabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .inventoryTabs :is(a, button) {
+    font-size: 12px;
+    gap: 6px;
+    padding: 7px 4px;
+    text-align: center;
+  }
+  .inventoryTabs a:last-child {
+    grid-column: 1/-1;
+  }
+  .inventoryTabs svg {
+    width: 16px;
+  }
+  .inventoryTotal strong {
+    font-size: 18px;
+  }
+  .inventoryTotal .btn {
+    min-height: 35px;
+    padding: 7px 10px;
+  }
+  .inventoryTotal > div {
+    flex: 1;
+    min-width: 125px;
+  }
+}
+
+.compactMore,
+.compactOrder {
+  display: none;
+}
+@media (min-width: 651px) {
+  .compactTable table:has(td[data-field='actions']) th:last-child,
+  .compactTable td[data-field='actions'] {
+    position: sticky;
+    inset-inline-end: 0;
+    background: #f6f8fb;
+    box-shadow: 0 0 12px #19283f10;
+  }
+  .compactTable td[data-field='actions'] {
+    background: white;
+  }
+}
+@media (max-width: 650px) {
+  .compactOrder {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .compactOrder select {
+    flex: 1;
+    font-size: 12px;
+    min-height: 34px;
+    padding-block: 6px;
+  }
+  .compactTable table,
+  .compactTable tbody {
+    display: block;
+  }
+  .compactTable thead {
+    display: none;
+  }
+  .compactTable tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 13px 3px;
+    border-top: 1px solid var(--border);
+  }
+  .compactTable tr:hover {
+    background: transparent;
+  }
+  .compactTable td {
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: none;
+    font-size: 13px;
+  }
+  .compactTable tr[data-expanded='false'] td[data-primary='false'] {
+    display: none;
+  }
+  .compactTable td[data-field='product'] {
+    grid-column: 1/-1;
+    order: -1;
+  }
+  .compactTable td[data-field='actions'] {
+    grid-column: 1/-1;
+  }
+  .compactTable td[data-field='actions'] .nowrap {
+    gap: 8px;
+  }
+  .compactTable td[data-field='actions'] button {
+    background: #f4f7fc;
+    min-height: 38px;
+    width: 40px;
+  }
+  .compactTable td:not([data-field='product'], [data-field='actions'])::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .compactTable .compactMore {
+    display: block;
+    grid-column: 1/-1;
+  }
+  .compactMore button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 550;
+    color: #23558b;
+    padding-block: 5px;
+  }
+  .compactMore button[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .inventoryTotal strong:dir(ltr) {
+    text-align: inherit;
+  }
+}
